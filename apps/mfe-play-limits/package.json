@@ -4,5 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "vite --port 5176"
+  },
+  "dependencies": {
+    "@ionic/react": "9.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
