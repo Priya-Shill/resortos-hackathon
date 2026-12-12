@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "vite --port 5174"
+    "dev": "vite --port 5174",
+    "build": "vite build"
   },
   "dependencies": {
     "@ionic/react": "9.1.0",
