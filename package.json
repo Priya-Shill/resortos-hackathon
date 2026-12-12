@@ -1,0 +1,19 @@
+{
+  "name": "resortos",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web-shell",
+    "apps/mfe-loyalty-wallet",
+    "apps/mfe-shows-dining",
+    "apps/mfe-play-limits",
+    "apps/bff"
+  ],
+  "scripts": {
+    "dev:shell": "npm run dev --workspace=@resortos/web-shell",
+    "dev:loyalty": "npm run dev --workspace=@resortos/mfe-loyalty-wallet",
+    "dev:shows-dining": "npm run dev --workspace=@resortos/mfe-shows-dining",
+    "dev:play-limits": "npm run dev --workspace=@resortos/mfe-play-limits",
+    "dev:bff": "npm run dev --workspace=@resortos/bff"
+  }
+}
