@@ -1,0 +1,19 @@
+{
+  "name": "resortos-postgres-cdc",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "${env:DEBEZIUM_DB_USER}",
+    "database.password": "${env:DEBEZIUM_DB_PASSWORD}",
+    "database.dbname": "${env:DEBEZIUM_DB_NAME}",
+    "topic.prefix": "resortos",
+    "plugin.name": "pgoutput",
+    "slot.name": "resortos_slot",
+    "publication.name": "resortos_publication",
+    "publication.autocreate.mode": "disabled",
+    "table.include.list": "public.cdc_demo",
+    "snapshot.mode": "initial"
+  }
+}

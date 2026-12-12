@@ -53,6 +53,32 @@ services:
       timeout: 5s
       retries: 10
 
+  debezium:
+    image: quay.io/debezium/connect:3.7.1.Final
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redpanda:
+        condition: service_healthy
+    environment:
+      BOOTSTRAP_SERVERS: redpanda:9092
+      GROUP_ID: "1"
+      CONFIG_STORAGE_TOPIC: resortos_connect_configs
+      OFFSET_STORAGE_TOPIC: resortos_connect_offsets
+      STATUS_STORAGE_TOPIC: resortos_connect_status
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+      DEBEZIUM_DB_NAME: ${POSTGRES_DB:?Set POSTGRES_DB in infra/.env}
+      DEBEZIUM_DB_USER: ${DEBEZIUM_DB_USER:?Set DEBEZIUM_DB_USER in infra/.env}
+      DEBEZIUM_DB_PASSWORD: ${DEBEZIUM_DB_PASSWORD:?Set DEBEZIUM_DB_PASSWORD in infra/.env}
+      CONNECT_CONFIG_PROVIDERS: env
+      CONNECT_CONFIG_PROVIDERS_ENV_CLASS: org.apache.kafka.common.config.provider.EnvVarConfigProvider
+      CONNECT_CONFIG_PROVIDERS_ENV_PARAM_ALLOWLIST_PATTERN: '^DEBEZIUM_DB\_.*'
+    ports:
+      - "127.0.0.1:8083:8083"
+
   mongodb:
     image: mongo:8.0.40
     restart: unless-stopped
