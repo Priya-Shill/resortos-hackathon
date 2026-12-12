@@ -4,5 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "5.3.0"
   }
 }
