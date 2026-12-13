@@ -3,9 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node src/server.js"
+    "dev": "node --env-file-if-exists=.env src/server.js",
+    "verify:databases": "node --env-file-if-exists=.env scripts/verify-databases.js",
+    "provision:demo-guest": "node --env-file-if-exists=.env scripts/provision-demo-guest.js",
+    "provision:operator": "node --env-file-if-exists=.env scripts/provision-operator.js",
+    "repair:demo-loyalty-account": "node --env-file-if-exists=.env scripts/repair-demo-loyalty-account.js",
+    "seed:demo-loyalty": "node --env-file-if-exists=.env scripts/seed-demo-loyalty.js",
+    "seed:demo-experiences": "node --env-file-if-exists=.env scripts/seed-demo-experiences.js",
+    "seed:demo-checkin-event": "node --env-file-if-exists=.env scripts/seed-demo-checkin-event.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "express": "5.3.0"
+    "argon2": "0.45.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "jose": "6.3.1",
+    "mongodb": "7.10.0",
+    "pg": "8.23.1"
   }
 }

@@ -20,7 +20,7 @@ createRoot(rootElement).render(
   <React.StrictMode>
     <IonApp>
       <IonPage>
-        <IonContent className="ion-padding">
+        <IonContent>
           <LoyaltyWalletApp />
         </IonContent>
       </IonPage>

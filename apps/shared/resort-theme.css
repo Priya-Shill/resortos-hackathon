@@ -1,0 +1,43 @@
+:root {
+  --resort-ink: #1b312a;
+  --resort-green: #245f4e;
+  --resort-green-dark: #183d33;
+  --resort-muted: #68776e;
+  --resort-paper: #f7f7f2;
+  --resort-surface: #fff;
+  --resort-border: #e3e8e2;
+  --resort-gold: #b8965f;
+  --resort-danger: #8f433c;
+  --resort-success: #356247;
+  --resort-radius: 6px;
+  --resort-shadow: 0 4px 18px rgba(27, 49, 42, .055);
+  --ion-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ion-color-primary: #245f4e;
+  --ion-color-primary-rgb: 36, 95, 78;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #205445;
+  --ion-color-primary-tint: #3a705f;
+  font-family: var(--ion-font-family);
+  color: var(--resort-ink);
+  background: var(--resort-paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+body { color: var(--resort-ink); background: var(--resort-paper); font-family: var(--ion-font-family); }
+ion-app { color: var(--resort-ink); background: var(--resort-paper); font-family: var(--ion-font-family); }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, ion-button:focus-visible, ion-segment-button:focus-visible {
+  outline: 3px solid rgba(184, 150, 95, .72);
+  outline-offset: 3px;
+}
+ion-button { --border-radius: 5px; min-height: 42px; font-weight: 600; text-transform: none; }
+ion-card { border: 1px solid var(--resort-border); border-radius: var(--resort-radius); box-shadow: var(--resort-shadow); }
+::selection { color: #fff; background: var(--resort-green); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
